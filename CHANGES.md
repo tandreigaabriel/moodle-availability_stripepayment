@@ -1,5 +1,9 @@
 # Changes
 
+## Unreleased
+
+- CI bundles the Stripe SDK before installing Moodle so grunt ignorefiles finds vendor/.
+
 ## 1.5.2 (2026-11-25)
 
 - Copyright holder: TAG Digital Solutions Ltd (trading as TAG Web Design & Development); author Andrei Toma. No functional change.
