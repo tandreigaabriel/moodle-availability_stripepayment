@@ -53,6 +53,10 @@ jobs:
           echo "$(pwd)/ci/bin" >> $GITHUB_PATH
           echo "$(pwd)/ci/vendor/bin" >> $GITHUB_PATH
 
+      - name: Bundle Stripe SDK (as in the release ZIP)
+        working-directory: ./plugin
+        run: composer require "stripe/stripe-php:13.18.0" --update-no-dev --no-interaction --no-progress
+
       - name: Install Moodle
         run: |
           moodle-plugin-ci install \

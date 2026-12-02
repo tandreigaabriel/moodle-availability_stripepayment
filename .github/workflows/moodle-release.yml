@@ -76,7 +76,7 @@ jobs:
 
       - name: Bundle the Stripe PHP SDK (version from thirdpartylibs.xml)
         run: |
-          SDK=$(php -r '$x = simplexml_load_file("thirdpartylibs.xml"); foreach ($x->library as $l) { if ((string) $l->location === "vendor/stripe/stripe-php") { echo (string) $l->version; } }')
+          SDK=$(php -r '$x = simplexml_load_file("thirdpartylibs.xml"); foreach ($x->library as $l) { if ((string) $l->location === "vendor") { echo (string) $l->version; } }')
           if [[ -z "$SDK" ]]; then
             echo "::error::Stripe SDK version not found in thirdpartylibs.xml"
             exit 1
