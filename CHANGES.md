@@ -1,7 +1,8 @@
 # Changes
 
-## Unreleased
+## 1.5.3 (2026-12-05)
 
+- Accessibility: readable status badges and totals, labelled per-page selector.
 - CI bundles the Stripe SDK before installing Moodle so grunt ignorefiles finds vendor/.
 
 ## 1.5.2 (2026-11-25)
