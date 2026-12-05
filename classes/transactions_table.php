@@ -246,11 +246,11 @@ class transactions_table extends \table_sql {
         // Bootstrap 5 badge classes: badge bg-{colour}.
         switch ($data->status) {
             case 'completed':
-                return \html_writer::span(get_string('completed', 'availability_stripepayment'), 'badge bg-success');
+                return \html_writer::span(get_string('completed', 'availability_stripepayment'), 'badge bg-success text-white');
             case 'pending':
-                return \html_writer::span(get_string('pending', 'availability_stripepayment'), 'badge bg-info text-dark');
+                return \html_writer::span(get_string('pending', 'availability_stripepayment'), 'badge bg-info text-white');
             case 'failed':
-                return \html_writer::span(get_string('failed', 'availability_stripepayment'), 'badge bg-danger');
+                return \html_writer::span(get_string('failed', 'availability_stripepayment'), 'badge bg-danger text-white');
             case 'cancelled':
                 return \html_writer::span(get_string('cancelled', 'availability_stripepayment'), 'badge bg-secondary');
             case 'expired':
@@ -432,7 +432,7 @@ class transactions_table extends \table_sql {
         // Pending card.
         echo \html_writer::start_div('col-sm-6 col-lg-4');
         echo \html_writer::start_div('card h-100 border-info');
-        echo \html_writer::div(get_string('pending', 'availability_stripepayment'), 'card-header bg-info text-dark fw-semibold');
+        echo \html_writer::div(get_string('pending', 'availability_stripepayment'), 'card-header bg-info text-white fw-semibold');
         echo \html_writer::start_div('card-body text-center');
         echo \html_writer::tag('h3', $pendingpayments, ['class' => 'card-title text-info mb-0']);
         echo \html_writer::end_div();
@@ -460,7 +460,7 @@ class transactions_table extends \table_sql {
                 echo \html_writer::tag(
                     'li',
                     \html_writer::tag('span', $currency, ['class' => 'badge bg-warning text-dark me-1']) .
-                    \html_writer::tag('strong', $amount . ' ' . $currency, ['class' => 'text-warning fs-5'])
+                    \html_writer::tag('strong', $amount . ' ' . $currency, ['class' => 'fs-5'])
                 );
             }
             echo \html_writer::end_tag('ul');

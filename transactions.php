@@ -215,7 +215,9 @@ if ($table->totalrows) {
     }
 
     echo html_writer::start_div('my-3 d-flex justify-content-between align-items-center');
-    echo $OUTPUT->single_select($PAGE->url, 'perpage', $options, $perpage, null, 'perpageform');
+    $select = new single_select($PAGE->url, 'perpage', $options, $perpage, null, 'perpageform');
+    $select->set_label(get_string('perpage', 'moodle'), ['class' => 'me-2']);
+    echo $OUTPUT->render($select);
 
     echo html_writer::div(
         $table->totalrows . ' ' . get_string('payments', 'availability_stripepayment'),

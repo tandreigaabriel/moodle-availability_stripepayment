@@ -108,7 +108,7 @@ echo html_writer::end_div();
 
 echo html_writer::start_div('col-sm-6 col-lg-4');
 echo html_writer::start_div('card h-100 border-info');
-echo html_writer::div(get_string('pending', 'availability_stripepayment'), 'card-header bg-info text-dark fw-semibold');
+echo html_writer::div(get_string('pending', 'availability_stripepayment'), 'card-header bg-info text-white fw-semibold');
 echo html_writer::start_div('card-body text-center');
 echo html_writer::tag('h3', $pending, ['class' => 'card-title text-info mb-0']);
 echo html_writer::end_div();
@@ -124,7 +124,7 @@ foreach ($revenuerows as $rev) {
         'card-header bg-warning text-dark fw-semibold'
     );
     echo html_writer::start_div('card-body text-center');
-    echo html_writer::tag('h3', number_format($rev->total, $decimals), ['class' => 'card-title text-warning mb-0']);
+    echo html_writer::tag('h3', number_format($rev->total, $decimals), ['class' => 'card-title mb-0']);
     echo html_writer::end_div();
     echo html_writer::end_div();
     echo html_writer::end_div();
@@ -156,13 +156,13 @@ if ($payments) {
         // Bootstrap 5 badge classes.
         switch ($p->status) {
             case 'completed':
-                $badge = html_writer::span(get_string('completed', 'availability_stripepayment'), 'badge bg-success');
+                $badge = html_writer::span(get_string('completed', 'availability_stripepayment'), 'badge bg-success text-white');
                 break;
             case 'pending':
-                $badge = html_writer::span(get_string('pending', 'availability_stripepayment'), 'badge bg-info text-dark');
+                $badge = html_writer::span(get_string('pending', 'availability_stripepayment'), 'badge bg-info text-white');
                 break;
             case 'failed':
-                $badge = html_writer::span(get_string('failed', 'availability_stripepayment'), 'badge bg-danger');
+                $badge = html_writer::span(get_string('failed', 'availability_stripepayment'), 'badge bg-danger text-white');
                 break;
             case 'cancelled':
                 $badge = html_writer::span(get_string('cancelled', 'availability_stripepayment'), 'badge bg-secondary');
